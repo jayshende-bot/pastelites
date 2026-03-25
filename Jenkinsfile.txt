@@ -1,0 +1,27 @@
+pipeline {
+    agent any
+
+    tools {
+        nodejs 'NodeJS'
+    }
+
+    stages {
+
+        stage('Frontend Build') {
+            steps {
+                dir('frontend') {
+                    bat 'npm install'
+                    bat 'npm run build'
+                }
+            }
+        }
+
+        stage('Backend') {
+            steps {
+                dir('backend') {
+                    bat 'npm install'
+                }
+            }
+        }
+    }
+}
